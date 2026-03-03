@@ -6,15 +6,13 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-let con = mysql.createConnection({
+// MySQL Connection
+const con = mysql.createConnection({
   host: "sql12.freesqldatabase.com",
   user: "sql12818628",
   password: "4r8v28ZNZR",
   database: "sql12818628",
-  port: 3306,
-  ssl: {
-    rejectUnauthorized: false
-  }
+  port: 3306
 });
 
 con.connect((err) => {
@@ -25,6 +23,7 @@ con.connect((err) => {
   }
 });
 
+// GET request
 app.get("/find", (req, res) => {
 
   const acronym = req.query.acronym;
@@ -51,6 +50,7 @@ app.get("/find", (req, res) => {
   });
 });
 
+// Start Server (IMPORTANT for Render)
 app.listen(process.env.PORT || 5000, () => {
   console.log("Server running");
 });
